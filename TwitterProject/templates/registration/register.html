@@ -1,0 +1,14 @@
+{% extends "index.html" %}
+
+{% block content %}
+<div class="flex flex-col gap-6 items-center justify-center mt-5 w-[25rem] mx-auto mb-5" >
+    <h2 class='text-3xl text-white underline'>Registration Form</h2>
+    <form  method="post" class="flex flex-col gap-4 items-center justify-center">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button class="btn bg-blue-600 text-white hover:bg-blue-700 w-20">Register</button>
+    </form>
+    <p>Already have an account ? <a href="{% url 'login' %}" class="text-blue-400 underline">Login here</a></p>
+</div>
+
+{% endblock %}

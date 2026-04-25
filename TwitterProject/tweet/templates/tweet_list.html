@@ -1,0 +1,33 @@
+{% extends "index.html" %} {% block title %} Twitter {% endblock title %} 
+{% block content %}
+<h1 class="text-center mt-4">Welcome to DropPost</h1>
+<div class="text-center mt-4">
+    <a href="{% url 'tweet_create' %}" class ="btn bg-blue-600 text-white hover:bg-blue-700">Create a Tweet</a>
+</div>
+
+
+<div class="container flex items-center justify-center flex-col md:flex-row flex-wrap gap-5 mt-4 mx-auto">
+{% for tweet in tweets %}
+<div class="card bg-base-100 text-white w-[20rem] h-[25rem] shadow-sm my-4 border-2 border-gray-300">
+  <figure class=" pt-10 fle items-center justify-center overflow-hidden">
+    <img src="{{tweet.photo.url}}" alt="Shoes" class="object-cover "/>
+  </figure>
+  <div class="card-body mt-[-1.5rem]">
+    <h2 class="card-title">Post by <span class="text-blue-600">
+      @{{tweet.user.username}}
+    </span></h2>
+    <p>{{tweet.text}}</p>
+    {% if tweet.user == user %}
+      <div class="card-actions justify-end">
+      <a class="btn bg-blue-600 text-white hover:bg-blue-700" href="{% url 'tweet_edit' tweet.id %}">Edit</a>
+      <a class="btn bg-red-600 text-white hover:bg-red-700" href="{% url 'tweet_delete' tweet.id %}"
+        >Delete</a
+      >
+    </div>
+    {% endif %}
+    
+  </div>
+</div>
+{% endfor %}
+</div>
+{% endblock content %}

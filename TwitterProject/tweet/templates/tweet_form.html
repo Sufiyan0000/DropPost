@@ -1,0 +1,28 @@
+{% extends "index.html" %}
+
+{% block title %}
+    DropPost
+{% endblock title %}
+
+{% block content %}
+    <div class="container flex items-center justify-center flex-col mt-4 text-xl text-white mx-[-20px]">
+    
+    <div class="container flex items-center justify-center flex-col gap-3 mt-4">
+
+    {% if form.instance.pk %}
+    <h1 class="text-center mt-4 text-3xl font-semibold text-blue-500">Edit Post</h1>
+    {% else %}
+    <h1 class="text-center mt-4 text-3xl font-semibold text-blue-500">Create a New Post</h1>
+    {% endif %}
+
+    <form method='post' enctype='multipart/form-data'>
+        {% csrf_token %}
+        <div class="form-control w-full max-w-xs">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="btn bg-blue-600 text-white hover:bg-blue-700 my-4">Submit</button>
+    </form>
+    <a href="{% url 'tweet_list' %}" class="text-blue-600 underline mb-4">Back to Home</a>
+    </div>
+    
+{% endblock content %}
